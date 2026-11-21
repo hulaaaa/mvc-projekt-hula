@@ -62,8 +62,6 @@ public class FilmFormServlet extends HttpServlet {
         Integer liczbaDodanych = (Integer) session.getAttribute("liczbaDodanych");
         session.setAttribute("liczbaDodanych", liczbaDodanych == null ? 1 : liczbaDodanych + 1);
         session.setAttribute("ostatniTytul", tytul);
-        session.setAttribute("ostatniRezyser", rezyser);
-        session.setAttribute("ostatniRok", rok);
         resp.sendRedirect(req.getContextPath() + "/filmy/dodany");
     }
 

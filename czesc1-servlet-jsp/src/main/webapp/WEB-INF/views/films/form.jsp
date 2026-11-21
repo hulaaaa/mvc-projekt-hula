@@ -1,18 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- Formularz dodawania filmu: param zachowuje wartości, a bledy pochodzą z requestScope. --%>
+<%-- Formularz korzysta z param oraz mapy błędów przekazanej przez servlet. --%>
 <%@ include file="/WEB-INF/views/fragments/header.jspf" %>
 
-<section class="panel form-panel">
-    <p class="eyebrow">Baza kina</p>
-    <h2>Dodaj film</h2>
-    <p class="lead">Uzupełnij wszystkie pola. Rok produkcji powinien mieścić się w prawidłowym zakresie.</p>
+<section>
+    <h1>Dodaj film</h1>
+    <p>Wszystkie pola są wymagane.</p>
 
     <c:if test="${not empty bledy}">
-        <div class="error-summary" role="alert">
-            <strong>Popraw dane w formularzu</strong>
-            <span>Znaleziono ${bledy.size()} ${bledy.size() == 1 ? 'błąd' : 'błędy'}.</span>
-        </div>
+        <p class="error-summary" role="alert">Formularz zawiera ${bledy.size()} ${bledy.size() == 1 ? 'błąd' : 'błędy'}.</p>
     </c:if>
 
     <form method="post" action="${pageContext.request.contextPath}/filmy/add" novalidate>
@@ -28,10 +24,10 @@
         <input id="rok" name="rok" inputmode="numeric" value="<c:out value='${param.rok}'/>" aria-describedby="rok-error">
         <span id="rok-error" class="error">${bledy.rok}</span>
 
-        <div class="actions">
+        <p class="actions">
             <button type="submit">Zapisz film</button>
-            <a class="text-link" href="${pageContext.request.contextPath}/">Anuluj</a>
-        </div>
+            <a href="${pageContext.request.contextPath}/">Anuluj</a>
+        </p>
     </form>
 </section>
 

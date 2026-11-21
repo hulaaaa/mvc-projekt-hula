@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kino</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
 </head>
 <body>
-<header class="site-header">
-    <a class="brand" href="${pageContext.request.contextPath}/">Kino</a>
+<header>
+    <a class="site-name" href="${pageContext.request.contextPath}/">Kino</a>
     <nav aria-label="Menu główne">
         <a href="${pageContext.request.contextPath}/">Start</a>
         <a href="${pageContext.request.contextPath}/start">Repertuar</a>

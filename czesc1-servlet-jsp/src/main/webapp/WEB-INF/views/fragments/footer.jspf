@@ -1,6 +1,6 @@
 <%@ page pageEncoding="UTF-8" %>
 </main>
-<footer class="site-footer">
+<footer>
     <%-- Ten komentarz JSP nie jest wysyłany do przeglądarki. --%>
     <p>Filmy dodane w tej sesji: <strong>${empty sessionScope.liczbaDodanych ? 0 : sessionScope.liczbaDodanych}</strong></p>
     <!-- Komentarz HTML pozostaje widoczny w źródle strony. -->
