@@ -1,12 +1,12 @@
 package pl.merito.kino.controller;
 
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 
 @WebServlet("/start")
 public class StartServlet extends HttpServlet {
@@ -14,23 +14,15 @@ public class StartServlet extends HttpServlet {
     private static final String[] FILMY = {"Diuna: Część druga", "Oppenheimer", "Seksmisja"};
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
-        out.println("<!DOCTYPE html><html lang='pl'><head><meta charset='UTF-8'><title>Kino</title></head><body>");
-        out.println("<h1>Repertuar na dziś</h1>");
-        out.println("<ul>");
-        for (String film : FILMY) {
-            out.println("<li>" + film + "</li>");
-        }
-        out.println("</ul>");
-        out.println("<p>Odpowiedź na żądanie GET.</p>");
-        out.println("<a href='index.html'>Powrót</a>");
-        out.println("</body></html>");
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setAttribute("filmy", FILMY);
+        req.getRequestDispatcher("/WEB-INF/views/start.jsp").forward(req, resp);
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         String imie = req.getParameter("imie");
         String film = req.getParameter("film");
@@ -39,23 +31,8 @@ public class StartServlet extends HttpServlet {
             imie = "nieznajomy";
         }
 
-        resp.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
-        out.println("<!DOCTYPE html><html lang='pl'><head><meta charset='UTF-8'><title>Kino</title></head><body>");
-        out.println("<h1>Cześć, " + escape(imie) + "!</h1>");
-        if (film != null && !film.isBlank()) {
-            out.println("<p>Wybrany film: " + escape(film) + "</p>");
-        }
-        out.println("<p>Odpowiedź na żądanie POST.</p>");
-        out.println("<a href='index.html'>Powrót</a>");
-        out.println("</body></html>");
-    }
-
-    private static String escape(String s) {
-        return s.replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;")
-                .replace("\"", "&quot;")
-                .replace("'", "&#39;");
+        req.setAttribute("imie", imie);
+        req.setAttribute("wybranyFilm", film);
+        req.getRequestDispatcher("/WEB-INF/views/start-result.jsp").forward(req, resp);
     }
 }

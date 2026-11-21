@@ -1,91 +1,74 @@
 package pl.merito.kino.controller;
 
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.time.Year;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @WebServlet("/filmy/add")
 public class FilmFormServlet extends HttpServlet {
 
+    private static final String FORM_VIEW = "/WEB-INF/views/films/form.jsp";
+
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        renderForm(req, resp, new ArrayList<>(), "", "", "");
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.getRequestDispatcher(FORM_VIEW).forward(req, resp);
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         String tytul = trim(req.getParameter("tytul"));
         String rezyser = trim(req.getParameter("rezyser"));
         String rok = trim(req.getParameter("rok"));
 
-        List<String> bledy = new ArrayList<>();
+        Map<String, String> bledy = new LinkedHashMap<>();
         if (tytul.isEmpty()) {
-            bledy.add("Tytuł jest wymagany.");
+            bledy.put("tytul", "Tytuł jest wymagany.");
         }
         if (rezyser.isEmpty()) {
-            bledy.add("Reżyser jest wymagany.");
+            bledy.put("rezyser", "Reżyser jest wymagany.");
         }
         if (rok.isEmpty()) {
-            bledy.add("Rok produkcji jest wymagany.");
+            bledy.put("rok", "Rok produkcji jest wymagany.");
         } else {
             try {
                 int y = Integer.parseInt(rok);
                 int teraz = Year.now().getValue();
                 if (y < 1895 || y > teraz) {
-                    bledy.add("Rok produkcji musi być z zakresu 1895–" + teraz + ".");
+                    bledy.put("rok", "Rok produkcji musi być z zakresu 1895–" + teraz + ".");
                 }
             } catch (NumberFormatException e) {
-                bledy.add("Rok produkcji musi być liczbą.");
+                bledy.put("rok", "Rok produkcji musi być liczbą.");
             }
         }
 
         if (!bledy.isEmpty()) {
-            renderForm(req, resp, bledy, tytul, rezyser, rok);
+            req.setAttribute("bledy", bledy);
+            req.getRequestDispatcher(FORM_VIEW).forward(req, resp);
             return;
         }
 
-        String encoded = URLEncoder.encode(tytul, StandardCharsets.UTF_8);
-        resp.sendRedirect(req.getContextPath() + "/filmy/dodany?tytul=" + encoded);
+        HttpSession session = req.getSession();
+        Integer liczbaDodanych = (Integer) session.getAttribute("liczbaDodanych");
+        session.setAttribute("liczbaDodanych", liczbaDodanych == null ? 1 : liczbaDodanych + 1);
+        session.setAttribute("ostatniTytul", tytul);
+        session.setAttribute("ostatniRezyser", rezyser);
+        session.setAttribute("ostatniRok", rok);
+        resp.sendRedirect(req.getContextPath() + "/filmy/dodany");
     }
 
     private String trim(String value) {
         return value == null ? "" : value.trim();
     }
 
-    private void renderForm(HttpServletRequest req, HttpServletResponse resp, List<String> bledy,
-                            String tytul, String rezyser, String rok) throws IOException {
-        resp.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
-        out.println("<!DOCTYPE html><html lang='pl'><head><meta charset='UTF-8'><title>Dodaj film</title></head><body>");
-        out.println("<h1>Dodaj film</h1>");
-        for (String blad : bledy) {
-            out.println("<p style='color:red'>" + escape(blad) + "</p>");
-        }
-        out.println("<form method='post'>");
-        out.println("<p>Tytuł: <input name='tytul' value='" + escape(tytul) + "'></p>");
-        out.println("<p>Reżyser: <input name='rezyser' value='" + escape(rezyser) + "'></p>");
-        out.println("<p>Rok produkcji: <input name='rok' value='" + escape(rok) + "'></p>");
-        out.println("<button type='submit'>Zapisz</button>");
-        out.println("</form>");
-        out.println("<p><a href='" + req.getContextPath() + "/index.html'>Powrót</a></p>");
-        out.println("</body></html>");
-    }
-
-    private static String escape(String s) {
-        return s.replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;")
-                .replace("\"", "&quot;")
-                .replace("'", "&#39;");
-    }
 }
