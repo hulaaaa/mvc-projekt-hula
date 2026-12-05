@@ -5,18 +5,25 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import pl.merito.kino.repository.SeansRepository;
 
 import java.io.IOException;
 
 @WebServlet("/start")
 public class StartServlet extends HttpServlet {
 
-    private static final String[] FILMY = {"Diuna: Część druga", "Oppenheimer", "Seksmisja"};
+    private SeansRepository seanse;
+
+    @Override
+    public void init() {
+        seanse = (SeansRepository) getServletContext().getAttribute("seansRepository");
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setAttribute("filmy", FILMY);
+        // repertuar pochodzi teraz z modelu, a nie z tablicy w servlecie
+        req.setAttribute("seanse", seanse.findAll());
         req.getRequestDispatcher("/WEB-INF/views/start.jsp").forward(req, resp);
     }
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kino</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=4">
 </head>
 <body>
 <header>
@@ -13,6 +13,7 @@
     <nav aria-label="Menu główne">
         <a href="${pageContext.request.contextPath}/">Start</a>
         <a href="${pageContext.request.contextPath}/start">Repertuar</a>
+        <a href="${pageContext.request.contextPath}/filmy">Filmy</a>
         <a href="${pageContext.request.contextPath}/filmy/add">Dodaj film</a>
     </nav>
 </header>

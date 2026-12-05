@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- Formularz korzysta z param oraz mapy błędów przekazanej przez servlet. --%>
+<%-- Formularz korzysta z param, listy gatunków i mapy błędów przekazanych przez FilmController. --%>
 <%@ include file="/WEB-INF/views/fragments/header.jspf" %>
 
 <section>
@@ -24,9 +24,18 @@
         <input id="rok" name="rok" inputmode="numeric" value="<c:out value='${param.rok}'/>" aria-describedby="rok-error">
         <span id="rok-error" class="error">${bledy.rok}</span>
 
+        <label for="gatunek">Gatunek</label>
+        <select id="gatunek" name="gatunek" aria-describedby="gatunek-error">
+            <option value="">-- wybierz --</option>
+            <c:forEach items="${gatunki}" var="g">
+                <option value="${g}" ${param.gatunek == g ? 'selected' : ''}>${g}</option>
+            </c:forEach>
+        </select>
+        <span id="gatunek-error" class="error">${bledy.gatunek}</span>
+
         <p class="actions">
             <button type="submit">Zapisz film</button>
-            <a href="${pageContext.request.contextPath}/">Anuluj</a>
+            <a href="${pageContext.request.contextPath}/filmy">Anuluj</a>
         </p>
     </form>
 </section>

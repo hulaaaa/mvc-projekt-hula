@@ -62,8 +62,7 @@ a {
     padding-left: 22px;
 }
 
-.page-links li,
-.movie-list li {
+.page-links li {
     margin-bottom: 8px;
 }
 
@@ -138,6 +137,37 @@ button:hover {
     overflow-wrap: anywhere;
 }
 
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+.data-table th,
+.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.data-table th {
+    background: #eef2f5;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 20px;
+}
+
+.details dt {
+    font-weight: bold;
+}
+
+.details dd {
+    margin: 0;
+}
+
 footer {
     padding: 20px;
     color: #555;
@@ -163,5 +193,10 @@ footer p {
     main {
         margin: 20px auto;
         padding: 22px;
+    }
+
+    .data-table {
+        display: block;
+        overflow-x: auto;
     }
 }

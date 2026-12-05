@@ -7,6 +7,7 @@
 
 <ul class="page-links">
     <li><a href="${pageContext.request.contextPath}/start">Zobacz repertuar</a></li>
+    <li><a href="${pageContext.request.contextPath}/filmy">Lista filmów</a></li>
     <li><a href="${pageContext.request.contextPath}/filmy/add">Dodaj film</a></li>
     <li><a href="${pageContext.request.contextPath}/info?rezyser=Machulski&amp;rok=1983">Informacje o żądaniu</a></li>
     <li><a href="${pageContext.request.contextPath}/lifecycle">Cykl życia servletu</a></li>
