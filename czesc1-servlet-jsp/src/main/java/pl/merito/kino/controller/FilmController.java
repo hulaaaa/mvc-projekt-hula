@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 
 // jeden kontroler zastępuje FilmFormServlet i FilmDodanyServlet z etapów 2–3
-@WebServlet(urlPatterns = {"/filmy", "/filmy/szczegoly", "/filmy/add"})
+@WebServlet(urlPatterns = {"/filmy", "/filmy/szczegoly", "/filmy/add", "/filmy/edit", "/filmy/delete"})
 public class FilmController extends HttpServlet {
 
     private FilmRepository filmy;
@@ -35,6 +35,7 @@ public class FilmController extends HttpServlet {
             case "/filmy" -> list(req, resp);
             case "/filmy/szczegoly" -> details(req, resp);
             case "/filmy/add" -> showForm(req, resp);
+            case "/filmy/edit" -> showEditForm(req, resp);
             default -> resp.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
     }
@@ -43,16 +44,22 @@ public class FilmController extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
-        if ("/filmy/add".equals(req.getServletPath())) {
-            add(req, resp);
-        } else {
-            resp.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+        switch (req.getServletPath()) {
+            case "/filmy/add" -> add(req, resp);
+            case "/filmy/edit" -> edit(req, resp);
+            case "/filmy/delete" -> delete(req, resp);
+            default -> resp.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
         }
     }
 
     private void list(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setAttribute("filmy", filmy.findAll());       // 1. dane z MODELU
+        String query = req.getParameter("q");
+        String gatunek = req.getParameter("gatunek");
+        req.setAttribute("filmy", filmy.search(query, gatunek));
+        req.setAttribute("q", query == null ? "" : query);
+        req.setAttribute("wybranyGatunek", gatunek == null ? "" : gatunek);
+        req.setAttribute("gatunki", FilmValidator.GATUNKI);
         forward("films/list", req, resp);                 // 2. przekazanie do WIDOKU
     }
 
@@ -70,6 +77,18 @@ public class FilmController extends HttpServlet {
 
     private void showForm(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        req.setAttribute("gatunki", FilmValidator.GATUNKI);
+        forward("films/form", req, resp);
+    }
+
+    private void showEditForm(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        Optional<Film> film = parseId(req.getParameter("id")).flatMap(filmy::findById);
+        if (film.isEmpty()) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Nie znaleziono filmu");
+            return;
+        }
+        req.setAttribute("film", film.get());
         req.setAttribute("gatunki", FilmValidator.GATUNKI);
         forward("films/form", req, resp);
     }
@@ -97,6 +116,58 @@ public class FilmController extends HttpServlet {
 
         // Post/Redirect/Get: po zapisie przejście na stronę nowego filmu
         resp.sendRedirect(req.getContextPath() + "/filmy/szczegoly?id=" + film.getId());
+    }
+
+    private void edit(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        Optional<Film> existing = parseId(req.getParameter("id")).flatMap(filmy::findById);
+        if (existing.isEmpty()) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Nie znaleziono filmu");
+            return;
+        }
+        if (!saveValidatedFilm(req, resp, existing.get())) {
+            return;
+        }
+        req.getSession().setAttribute("komunikat", "Film został zaktualizowany.");
+        resp.sendRedirect(req.getContextPath() + "/filmy/szczegoly?id=" + existing.get().getId());
+    }
+
+    private void delete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        Optional<Long> id = parseId(req.getParameter("id"));
+        if (id.isEmpty() || filmy.findById(id.get()).isEmpty()) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Nie znaleziono filmu");
+            return;
+        }
+        seanse.deleteByFilmId(id.get());
+        filmy.deleteById(id.get());
+        req.getSession().setAttribute("komunikat", "Film i powiązane seanse zostały usunięte.");
+        resp.sendRedirect(req.getContextPath() + "/filmy");
+    }
+
+    private boolean saveValidatedFilm(HttpServletRequest req, HttpServletResponse resp, Film film)
+            throws ServletException, IOException {
+        String tytul = req.getParameter("tytul");
+        String rezyser = req.getParameter("rezyser");
+        String rok = req.getParameter("rok");
+        String gatunek = req.getParameter("gatunek");
+        Map<String, String> bledy = FilmValidator.validate(tytul, rezyser, rok, gatunek);
+        if (!bledy.isEmpty()) {
+            req.setAttribute("bledy", bledy);
+            req.setAttribute("film", film);
+            req.setAttribute("formTytul", tytul);
+            req.setAttribute("formRezyser", rezyser);
+            req.setAttribute("formRok", rok);
+            req.setAttribute("formGatunek", gatunek);
+            req.setAttribute("gatunki", FilmValidator.GATUNKI);
+            forward("films/form", req, resp);
+            return false;
+        }
+        film.setTytul(tytul.trim());
+        film.setRezyser(rezyser.trim());
+        film.setRok(Integer.parseInt(rok.trim()));
+        film.setGatunek(gatunek);
+        filmy.save(film);
+        return true;
     }
 
     private Optional<Long> parseId(String value) {

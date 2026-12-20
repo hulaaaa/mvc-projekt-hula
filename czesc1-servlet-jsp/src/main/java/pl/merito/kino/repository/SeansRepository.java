@@ -33,6 +33,14 @@ public class SeansRepository {
                 .count();
     }
 
+    public void deleteByFilmId(Long filmId) {
+        if (filmId == null) {
+            return;
+        }
+        seanse.entrySet().removeIf(entry -> entry.getValue().getFilm() != null
+                && filmId.equals(entry.getValue().getFilm().getId()));
+    }
+
     public Optional<Seans> findById(Long id) {
         return id == null ? Optional.empty() : Optional.ofNullable(seanse.get(id));
     }

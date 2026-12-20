@@ -32,7 +32,9 @@
         </table>
     </c:if>
 
-    <p class="actions"><a href="${pageContext.request.contextPath}/filmy">Powrót do listy</a></p>
+    <c:url var="editUrl" value="/filmy/edit"><c:param name="id" value="${film.id}"/></c:url>
+    <c:url var="listUrl" value="/filmy"/>
+    <p class="actions"><a href="${editUrl}">Edytuj</a> <a href="${listUrl}">Powrót do listy</a></p>
 </section>
 
 <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>

@@ -15,7 +15,7 @@ Aplikacja do obsługi małego kina. Pokazuje repertuar (filmy i seanse) i pozwal
 - `model` – encje Film i Seans (relacja 1:N), FilmValidator
 - `repository` – FilmRepository, SeansRepository (dane w pamięci)
 - `listener` – AppInitializer: dane przykładowe przy starcie aplikacji
-- `controller` – FilmController (lista, szczegóły, dodawanie), StartServlet
+- `controller` – FilmController (lista, szczegóły, dodawanie, edycja, usuwanie), StartServlet
 - widoki – `WEB-INF/views/films/list.jsp`, `details.jsp`, `form.jsp`
 
 Dane są trzymane w pamięci, więc po restarcie Tomcata dodane filmy znikają.
@@ -36,5 +36,20 @@ Adresy części I:
 - http://localhost:8080/kino/filmy – lista filmów
 - http://localhost:8080/kino/filmy/szczegoly?id=1 – szczegóły filmu z listą seansów
 - http://localhost:8080/kino/filmy/add – dodawanie filmu
+- http://localhost:8080/kino/filmy/edit?id=1 – edycja filmu (formularz, zapis przez POST)
+- http://localhost:8080/kino/filmy/delete – usuwanie filmu wyłącznie przez POST; usuwane są również jego seanse
 - http://localhost:8080/kino/info – informacje o żądaniu
 - http://localhost:8080/kino/lifecycle – licznik żądań servletu
+
+Lista filmów pod `/filmy` obsługuje wyszukiwanie po tytule lub reżyserze (`q`) oraz filtrowanie po gatunku (`gatunek`). Operacje dodawania, edycji i usuwania korzystają z Post/Redirect/Get. Walidacja formularza odbywa się po stronie serwera, a po błędzie wpisane wartości pozostają w formularzu.
+
+Widoki JSP używają JSTL (`c:out`, `c:forEach`, `c:if`, `c:choose`, `c:url`) i nie zawierają scriptletów ani logiki biznesowej. FilmController przygotowuje dane, a JSP wyłącznie je prezentują.
+
+## Sprawdzenie etapu 5
+
+```bash
+cd czesc1-servlet-jsp
+mvn clean package
+```
+
+Po skopiowaniu `target/kino.war` do Tomcata należy sprawdzić: listę i filtr, szczegóły z seansami, dodanie poprawnego i niepoprawnego filmu, edycję z zachowaniem ID oraz usunięcie filmu. Po usunięciu wejście na jego szczegóły powinno zwrócić 404, a usunięte seanse nie powinny być widoczne w repertuarze.
