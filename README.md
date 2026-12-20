@@ -4,7 +4,7 @@ Projekt zaliczeniowy – Programowanie aplikacji internetowych MVC
 Autor: Dmytro Hula, nr albumu 164497
 
 ## Temat
-Aplikacja do obsługi małego kina. Pokazuje repertuar (filmy i seanse) i pozwala zarezerwować miejsca na wybrany seans. Pracownik kina dodaje filmy, planuje seanse i przegląda rezerwacje.
+Aplikacja do obsługi małego kina. Pokazuje repertuar filmów i seansów oraz przygotowuje strukturę pod przyszłą rezerwację miejsc. W aktualnym zakresie pracownik kina dodaje, edytuje, wyszukuje i usuwa filmy.
 
 ## Struktura repozytorium
 - czesc1-servlet-jsp – aplikacja Servlet + JSP + JSTL (Tomcat 10.1)
@@ -75,3 +75,26 @@ Adresy funkcji części II:
 - http://localhost:8081/filmy/1 – szczegóły filmu wraz z seansami
 
 Warstwy części II znajdują się w pakietach `controller`, `service`, `model`, `repository` i `config`. Widoki `index.html`, `films/list.html` i `films/details.html` korzystają ze wspólnych fragmentów `templates/fragments/layout.html`.
+
+## Obsługa błędów i testy
+
+Część II ma własny wyjątek `FilmNotFoundException` oraz `GlobalExceptionHandler` oznaczony `@ControllerAdvice`. Brak filmu zwraca stronę `error/404.html` ze statusem HTTP 404, a nieoczekiwany wyjątek jest logowany przez SLF4J i zwraca `error/500.html` ze statusem HTTP 500.
+
+Testy uruchamiają się poleceniem:
+
+```bash
+cd czesc2-spring-boot
+./mvnw test
+```
+
+Testy MockMvc sprawdzają stronę startową i REST, walidację z zachowaniem wartości, stronę 404, Post/Redirect/Get oraz stronę 500. Dane przykładowe są w pamięci i są ładowane ponownie po każdym uruchomieniu aplikacji.
+
+## Przygotowanie ZIP do oddania
+
+ZIP nie powinien zawierać katalogów `target/`, `.idea/` ani `out/`. Przykładowe polecenie z katalogu repozytorium:
+
+```bash
+zip -r Nazwisko_Imie_etap09.zip . -x '*/target/*' '*/.idea/*' '*/out/*' '.git/*'
+```
+
+Przed oddaniem należy sprawdzić tag `etap-09`, dokumentację DOCX i PDF oraz działanie obu części pod adresami podanymi wyżej.

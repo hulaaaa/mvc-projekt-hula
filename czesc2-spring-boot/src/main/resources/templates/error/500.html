@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Błąd serwera')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>500 – Błąd serwera</h1>
+    <p th:text="${message}">Wystąpił nieoczekiwany błąd serwera.</p>
+    <p><a th:href="@{/}">Wróć na stronę startową</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

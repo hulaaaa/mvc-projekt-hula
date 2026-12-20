@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nie znaleziono strony')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>404 – Nie znaleziono</h1>
+    <p th:text="${message}">Nie znaleziono żądanego zasobu.</p>
+    <p><a th:href="@{/}">Wróć na stronę startową</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

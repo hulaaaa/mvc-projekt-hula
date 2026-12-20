@@ -1,8 +1,7 @@
 package pl.merito.kino.service;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import pl.merito.kino.exception.FilmNotFoundException;
 import pl.merito.kino.model.Film;
 import pl.merito.kino.model.FilmForm;
 import pl.merito.kino.model.Seans;
@@ -31,8 +30,7 @@ public class FilmService {
 
     public Film getById(Long id) {
         return filmRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Nie znaleziono filmu o id " + id));
+                .orElseThrow(() -> new FilmNotFoundException(id));
     }
 
     public List<Seans> findSeanseByFilmId(Long filmId) {
