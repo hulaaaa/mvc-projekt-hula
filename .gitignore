@@ -1,4 +1,5 @@
 target/
+czesc2-spring-boot/target/
 out/
 .idea/
 *.iml

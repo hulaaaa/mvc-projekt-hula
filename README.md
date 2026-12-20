@@ -53,3 +53,19 @@ mvn clean package
 ```
 
 Po skopiowaniu `target/kino.war` do Tomcata należy sprawdzić: listę i filtr, szczegóły z seansami, dodanie poprawnego i niepoprawnego filmu, edycję z zachowaniem ID oraz usunięcie filmu. Po usunięciu wejście na jego szczegóły powinno zwrócić 404, a usunięte seanse nie powinny być widoczne w repertuarze.
+
+## Uruchomienie części II
+
+Wymagane: JDK 21 oraz Maven 3.6.3 lub nowszy. Aplikacja używa wbudowanego Tomcata i działa na porcie 8081.
+
+```bash
+cd czesc2-spring-boot
+mvn clean package
+mvn spring-boot:run
+```
+
+Adresy części II:
+- http://localhost:8081/ – strona startowa renderowana przez Thymeleaf
+- http://localhost:8081/api/ping – endpoint REST zwracający JSON
+
+Projekt zawiera startery Spring Web, Thymeleaf, Validation i Spring Boot DevTools. Dane domenowe części II zostaną przeniesione w kolejnych etapach.
