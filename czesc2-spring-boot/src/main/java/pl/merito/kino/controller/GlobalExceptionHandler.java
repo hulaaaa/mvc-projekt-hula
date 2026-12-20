@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.servlet.ModelAndView;
 import pl.merito.kino.exception.FilmNotFoundException;
 
@@ -18,6 +19,13 @@ public class GlobalExceptionHandler {
                                            HttpServletRequest request) {
         log.warn("Film not found for {}: {}", request.getRequestURI(), exception.getMessage());
         return errorView(HttpStatus.NOT_FOUND, exception.getMessage(), request.getRequestURI());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ModelAndView handleUnknownResource(NoResourceFoundException exception,
+                                              HttpServletRequest request) {
+        log.warn("Unknown resource requested: {}", request.getRequestURI());
+        return errorView(HttpStatus.NOT_FOUND, "Nie znaleziono żądanego adresu.", request.getRequestURI());
     }
 
     @ExceptionHandler(Exception.class)
