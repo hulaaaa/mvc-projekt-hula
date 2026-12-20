@@ -27,6 +27,14 @@ public class SeansRepository {
                 .toList();
     }
 
+    public void deleteByFilmId(Long filmId) {
+        if (filmId == null) {
+            return;
+        }
+        seanse.entrySet().removeIf(entry -> entry.getValue().getFilm() != null
+                && filmId.equals(entry.getValue().getFilm().getId()));
+    }
+
     public Seans save(Seans seans) {
         if (seans.getId() == null) {
             seans.setId(nextId.getAndIncrement());
