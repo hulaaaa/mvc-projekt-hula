@@ -68,4 +68,10 @@ Adresy części II:
 - http://localhost:8081/ – strona startowa renderowana przez Thymeleaf
 - http://localhost:8081/api/ping – endpoint REST zwracający JSON
 
-Projekt zawiera startery Spring Web, Thymeleaf, Validation i Spring Boot DevTools. Dane domenowe części II zostaną przeniesione w kolejnych etapach.
+Projekt zawiera startery Spring Web, Thymeleaf, Validation i Spring Boot DevTools. W części II model Film–Seans, repozytoria, serwis i dane przykładowe są ładowane przy starcie aplikacji.
+
+Adresy funkcji części II:
+- http://localhost:8081/filmy – lista filmów
+- http://localhost:8081/filmy/1 – szczegóły filmu wraz z seansami
+
+Warstwy części II znajdują się w pakietach `controller`, `service`, `model`, `repository` i `config`. Widoki `index.html`, `films/list.html` i `films/details.html` korzystają ze wspólnych fragmentów `templates/fragments/layout.html`.
