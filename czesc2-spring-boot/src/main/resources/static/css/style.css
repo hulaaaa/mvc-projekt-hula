@@ -52,6 +52,91 @@ h2 {
     font-size: 1.4rem;
 }
 
+.filter-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto auto;
+    align-items: end;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-form label {
+    margin-top: 0;
+    font-weight: bold;
+}
+
+.filter-form input,
+.filter-form select,
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    font: inherit;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+button,
+.button-link {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid #174d70;
+    border-radius: 3px;
+    background: #185f8d;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button-link:hover {
+    background: #174d70;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.inline-form button {
+    padding: 4px 8px;
+    background: #9d261b;
+    border-color: #7d1d15;
+}
+
+.message {
+    padding: 10px 12px;
+    border-left: 4px solid #3e7c8c;
+    background: #e8eef2;
+}
+
+.error {
+    display: block;
+    min-height: 22px;
+    color: #9d261b;
+    font-size: 0.9rem;
+}
+
+input.invalid,
+select.invalid {
+    border: 2px solid #b5523b;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
 .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -122,5 +207,15 @@ footer {
     .data-table {
         display: block;
         overflow-x: auto;
+    }
+
+    .filter-form {
+        display: block;
+    }
+
+    .filter-form label,
+    .filter-form button,
+    .filter-form a {
+        margin-top: 10px;
     }
 }

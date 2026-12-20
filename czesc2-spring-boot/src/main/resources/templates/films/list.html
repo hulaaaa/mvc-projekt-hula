@@ -5,6 +5,20 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 <main>
     <h1>Filmy</h1>
+    <p class="message" th:if="${message}" th:text="${message}">Komunikat</p>
+    <form class="filter-form" method="get" th:action="@{/filmy}">
+        <label for="q">Szukaj po tytule lub reżyserze</label>
+        <input id="q" name="q" th:value="${q}" placeholder="np. Nolan">
+        <label for="gatunek">Gatunek</label>
+        <select id="gatunek" name="gatunek">
+            <option value="">Wszystkie gatunki</option>
+            <option th:each="g : ${gatunki}" th:value="${g}" th:text="${g}"
+                    th:selected="${wybranyGatunek == g}">gatunek</option>
+        </select>
+        <button type="submit">Szukaj</button>
+        <a th:href="@{/filmy}">Wyczyść</a>
+    </form>
+    <p><a class="button-link" th:href="@{/filmy/new}">Dodaj film</a></p>
     <p th:if="${#lists.isEmpty(filmy)}">Brak filmów.</p>
     <table class="data-table" th:unless="${#lists.isEmpty(filmy)}">
         <thead>
@@ -16,7 +30,13 @@
             <td th:text="${film.rezyser}">Reżyser</td>
             <td th:text="${film.rok}">2000</td>
             <td th:text="${film.gatunek}">Gatunek</td>
-            <td><a th:href="@{/filmy/{id}(id=${film.id})}">Szczegóły</a></td>
+            <td>
+                <a th:href="@{/filmy/{id}(id=${film.id})}">Szczegóły</a>
+                <a th:href="@{/filmy/{id}/edit(id=${film.id})}">Edytuj</a>
+                <form class="inline-form" method="post" th:action="@{/filmy/{id}/delete(id=${film.id})}">
+                    <button type="submit">Usuń</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

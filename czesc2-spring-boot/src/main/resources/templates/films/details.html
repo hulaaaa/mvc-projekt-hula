@@ -4,6 +4,7 @@
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <main>
+    <p class="message" th:if="${message}" th:text="${message}">Komunikat</p>
     <h1 th:text="${film.tytul}">Tytuł filmu</h1>
     <dl class="details">
         <dt>Reżyser</dt><dd th:text="${film.rezyser}">Reżyser</dd>
@@ -22,7 +23,10 @@
         </tr>
         </tbody>
     </table>
-    <p class="actions"><a th:href="@{/filmy}">Powrót do listy</a></p>
+    <p class="actions">
+        <a th:href="@{/filmy/{id}/edit(id=${film.id})}">Edytuj</a>
+        <a th:href="@{/filmy}">Powrót do listy</a>
+    </p>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>

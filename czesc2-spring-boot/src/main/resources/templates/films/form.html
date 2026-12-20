@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${filmId == null ? 'Dodaj film' : 'Edytuj film'})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1 th:text="${filmId == null ? 'Dodaj film' : 'Edytuj film'}">Formularz filmu</h1>
+    <p>Wszystkie pola są wymagane.</p>
+    <form th:object="${filmForm}" method="post"
+          th:action="${filmId == null} ? @{/filmy} : @{/filmy/{id}(id=${filmId})}">
+        <label for="tytul">Tytuł</label>
+        <input id="tytul" type="text" th:field="*{tytul}"
+               th:classappend="${#fields.hasErrors('tytul')} ? ' invalid'" aria-describedby="tytul-error">
+        <span id="tytul-error" class="error" th:if="${#fields.hasErrors('tytul')}" th:errors="*{tytul}">Błąd</span>
+
+        <label for="rezyser">Reżyser</label>
+        <input id="rezyser" type="text" th:field="*{rezyser}"
+               th:classappend="${#fields.hasErrors('rezyser')} ? ' invalid'" aria-describedby="rezyser-error">
+        <span id="rezyser-error" class="error" th:if="${#fields.hasErrors('rezyser')}" th:errors="*{rezyser}">Błąd</span>
+
+        <label for="rok">Rok produkcji</label>
+        <input id="rok" type="number" th:field="*{rok}"
+               th:classappend="${#fields.hasErrors('rok')} ? ' invalid'" aria-describedby="rok-error">
+        <span id="rok-error" class="error" th:if="${#fields.hasErrors('rok')}" th:errors="*{rok}">Błąd</span>
+
+        <label for="gatunek">Gatunek</label>
+        <select id="gatunek" th:field="*{gatunek}"
+                th:classappend="${#fields.hasErrors('gatunek')} ? ' invalid'" aria-describedby="gatunek-error">
+            <option value="">-- wybierz --</option>
+            <option th:each="g : ${gatunki}" th:value="${g}" th:text="${g}">gatunek</option>
+        </select>
+        <span id="gatunek-error" class="error" th:if="${#fields.hasErrors('gatunek')}" th:errors="*{gatunek}">Błąd</span>
+
+        <p class="actions">
+            <button type="submit">Zapisz film</button>
+            <a th:href="@{/filmy}">Anuluj</a>
+        </p>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
