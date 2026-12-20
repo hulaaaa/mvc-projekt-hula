@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Filmy')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>Filmy</h1>
+    <p th:if="${#lists.isEmpty(filmy)}">Brak filmów.</p>
+    <table class="data-table" th:unless="${#lists.isEmpty(filmy)}">
+        <thead>
+        <tr><th>Tytuł</th><th>Reżyser</th><th>Rok</th><th>Gatunek</th><th>Akcje</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="film : ${filmy}">
+            <td th:text="${film.tytul}">Tytuł</td>
+            <td th:text="${film.rezyser}">Reżyser</td>
+            <td th:text="${film.rok}">2000</td>
+            <td th:text="${film.gatunek}">Gatunek</td>
+            <td><a th:href="@{/filmy/{id}(id=${film.id})}">Szczegóły</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${film.tytul})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1 th:text="${film.tytul}">Tytuł filmu</h1>
+    <dl class="details">
+        <dt>Reżyser</dt><dd th:text="${film.rezyser}">Reżyser</dd>
+        <dt>Rok produkcji</dt><dd th:text="${film.rok}">2000</dd>
+        <dt>Gatunek</dt><dd th:text="${film.gatunek}">Gatunek</dd>
+    </dl>
+    <h2>Seanse</h2>
+    <p th:if="${#lists.isEmpty(seanse)}">Ten film nie ma zaplanowanych seansów.</p>
+    <table class="data-table" th:unless="${#lists.isEmpty(seanse)}">
+        <thead><tr><th>Termin</th><th>Sala</th><th>Liczba miejsc</th></tr></thead>
+        <tbody>
+        <tr th:each="seans : ${seanse}">
+            <td th:text="${seans.terminTekst}">01.01.2026 18:00</td>
+            <td th:text="${seans.sala}">Sala 1</td>
+            <td th:text="${seans.liczbaMiejsc}">100</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="actions"><a th:href="@{/filmy}">Powrót do listy</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

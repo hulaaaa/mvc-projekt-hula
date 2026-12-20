@@ -7,10 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header>
-    <span class="site-name" th:text="${appName}">Kino</span>
-    <span th:text="${partName}">Spring Boot i Thymeleaf</span>
-</header>
+<header th:replace="~{fragments/layout :: header}"></header>
 <main>
     <h1 th:text="${appName} + ' – część II'">Kino – część II</h1>
     <p>Strona startowa jest renderowana przez kontroler Spring MVC i szablon Thymeleaf.</p>
@@ -19,11 +16,11 @@
         <dd th:text="${partName}">Spring Boot i Thymeleaf</dd>
         <dt>Data uruchomienia strony</dt>
         <dd th:text="${today}">2026-01-01</dd>
+        <dt>Liczba filmów</dt>
+        <dd th:text="${filmsCount}">0</dd>
     </dl>
-    <p><a th:href="@{/api/ping}">Sprawdź endpoint REST /api/ping</a></p>
+    <p><a th:href="@{/filmy}">Przejdź do listy filmów</a> · <a th:href="@{/api/ping}">Sprawdź REST /api/ping</a></p>
 </main>
-<footer>
-    <p th:text="${appName} + ' – etap 6'">Kino – etap 6</p>
-</footer>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
