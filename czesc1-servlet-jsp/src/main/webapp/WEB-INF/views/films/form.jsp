@@ -20,22 +20,22 @@
             <input type="hidden" name="id" value="<c:out value='${film.id}'/>">
         </c:if>
         <label for="tytul">Tytuł</label>
-        <input id="tytul" name="tytul" value="<c:out value='${empty formTytul ? film.tytul : formTytul}'/>" aria-describedby="tytul-error">
+        <input id="tytul" name="tytul" value="<c:out value='${formSubmitted ? formTytul : film.tytul}'/>" aria-describedby="tytul-error">
         <span id="tytul-error" class="error"><c:out value="${bledy.tytul}"/></span>
 
         <label for="rezyser">Reżyser</label>
-        <input id="rezyser" name="rezyser" value="<c:out value='${empty formRezyser ? film.rezyser : formRezyser}'/>" aria-describedby="rezyser-error">
+        <input id="rezyser" name="rezyser" value="<c:out value='${formSubmitted ? formRezyser : film.rezyser}'/>" aria-describedby="rezyser-error">
         <span id="rezyser-error" class="error"><c:out value="${bledy.rezyser}"/></span>
 
         <label for="rok">Rok produkcji</label>
-        <input id="rok" name="rok" inputmode="numeric" value="<c:out value='${empty formRok ? film.rok : formRok}'/>" aria-describedby="rok-error">
+        <input id="rok" name="rok" inputmode="numeric" value="<c:out value='${formSubmitted ? formRok : film.rok}'/>" aria-describedby="rok-error">
         <span id="rok-error" class="error"><c:out value="${bledy.rok}"/></span>
 
         <label for="gatunek">Gatunek</label>
         <select id="gatunek" name="gatunek" aria-describedby="gatunek-error">
             <option value="">-- wybierz --</option>
             <c:forEach items="${gatunki}" var="g">
-                <option value="<c:out value='${g}'/>" <c:if test="${(empty formGatunek ? film.gatunek : formGatunek) == g}">selected</c:if>><c:out value="${g}"/></option>
+                <option value="<c:out value='${g}'/>" <c:if test="${(formSubmitted ? formGatunek : film.gatunek) == g}">selected</c:if>><c:out value="${g}"/></option>
             </c:forEach>
         </select>
         <span id="gatunek-error" class="error"><c:out value="${bledy.gatunek}"/></span>

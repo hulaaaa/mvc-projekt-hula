@@ -103,6 +103,11 @@ public class FilmController extends HttpServlet {
         Map<String, String> bledy = FilmValidator.validate(tytul, rezyser, rok, gatunek);
         if (!bledy.isEmpty()) {
             req.setAttribute("bledy", bledy);
+            req.setAttribute("formTytul", tytul);
+            req.setAttribute("formRezyser", rezyser);
+            req.setAttribute("formRok", rok);
+            req.setAttribute("formGatunek", gatunek);
+            req.setAttribute("formSubmitted", true);
             showForm(req, resp);
             return;
         }
@@ -158,6 +163,7 @@ public class FilmController extends HttpServlet {
             req.setAttribute("formRezyser", rezyser);
             req.setAttribute("formRok", rok);
             req.setAttribute("formGatunek", gatunek);
+            req.setAttribute("formSubmitted", true);
             req.setAttribute("gatunki", FilmValidator.GATUNKI);
             forward("films/form", req, resp);
             return false;
