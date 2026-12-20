@@ -44,10 +44,12 @@ main {
 
 h1 {
     margin-top: 0;
+    font-size: 2rem;
 }
 
 h2 {
     margin-top: 32px;
+    font-size: 1.4rem;
 }
 
 .data-table {
